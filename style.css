@@ -67,6 +67,123 @@ body {
 }
 .btn-download:active { transform: translateY(0); }
 
+/* ============================
+   SOSIAL MEDIA MODERN
+   ============================ */
+.social-section {
+  max-width: 520px;
+  margin: 0 auto 2.5rem;
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+.social-section h2 {
+  font-size: 1.35rem;
+  margin-bottom: 1.25rem;
+  color: #111;
+  letter-spacing: -0.01em;
+}
+
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.social-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 16px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+}
+.social-btn:hover {
+  transform: translateY(-3px);
+}
+.social-btn:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* Ikon bulat kiri */
+.social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.social-btn:hover .social-icon {
+  transform: scale(1.08) rotate(-4deg);
+  background: rgba(255, 255, 255, 0.32);
+}
+
+/* Teks */
+.social-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.25;
+}
+.social-label {
+  font-size: 1rem;
+  font-weight: 700;
+}
+.social-sub {
+  font-size: 0.78rem;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+/* YouTube */
+.social-btn.youtube {
+  background: linear-gradient(135deg, #ff1e1e 0%, #d90000 100%);
+  box-shadow: 0 6px 18px rgba(255, 30, 30, 0.35);
+}
+.social-btn.youtube:hover {
+  box-shadow: 0 10px 26px rgba(255, 30, 30, 0.5);
+}
+
+/* WhatsApp */
+.social-btn.whatsapp {
+  background: linear-gradient(135deg, #25d366 0%, #0f9d58 100%);
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+}
+.social-btn.whatsapp:hover {
+  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.5);
+}
+
+/* Efek kilau saat hover */
+.social-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.25) 50%,
+    transparent 70%
+  );
+  transition: left 0.6s ease;
+}
+.social-btn:hover::after {
+  left: 100%;
+}
+
 .footer {
   text-align: center;
   padding: 1.5rem 1rem;
@@ -76,6 +193,7 @@ body {
   background: #fff;
 }
 
+/* Tablet / Desktop */
 @media (min-width: 700px) {
   .container {
     max-width: 900px;
@@ -83,64 +201,20 @@ body {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.75rem;
   }
-}
-
-@media (min-width: 1000px) {
-  .container {
-    max-width: 1100px;
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-/* Sosial Media */
-.social-section {
-  max-width: 520px;
-  margin: 0 auto 2rem;
-  padding: 1.5rem 1.25rem;
-  text-align: center;
-  background: #fff;
-  border-radius: 20px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-}
-.social-section h2 {
-  font-size: 1.25rem;
-  margin-bottom: 1rem;
-  color: #111;
-}
-.social-links {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-.social-btn {
-  display: block;
-  padding: 0.85rem 1.25rem;
-  border-radius: 14px;
-  color: #fff;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 1rem;
-  transition: transform 0.15s ease, opacity 0.2s ease;
-}
-.social-btn:hover {
-  transform: translateY(-2px);
-  opacity: 0.92;
-}
-.social-btn.youtube {
-  background: linear-gradient(135deg, #ff0000, #cc0000);
-  box-shadow: 0 4px 12px rgba(255, 0, 0, 0.35);
-}
-.social-btn.whatsapp {
-  background: linear-gradient(135deg, #25d366, #128c7e);
-  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
-}
-
-@media (min-width: 700px) {
   .social-links {
     flex-direction: row;
     justify-content: center;
   }
   .social-btn {
     flex: 1;
-    max-width: 220px;
+    max-width: 260px;
+  }
+  .social-text { text-align: left; }
+}
+
+@media (min-width: 1000px) {
+  .container {
+    max-width: 1100px;
+    grid-template-columns: repeat(3, 1fr);
   }
 }
