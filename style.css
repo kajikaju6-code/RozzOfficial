@@ -1,0 +1,93 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f0f2f5;
+  color: #1a1a1a;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  text-align: center;
+  padding: 2.5rem 1rem 1.5rem;
+}
+.topbar h1 { font-size: clamp(1.5rem, 4vw, 2.25rem); margin-bottom: 0.25rem; }
+.topbar p { color: #666; font-size: 0.95rem; }
+
+.container {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex: 1;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12); }
+
+.card-image { width: 100%; aspect-ratio: 16 / 10; background: #e4e7eb; overflow: hidden; }
+.card-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.card-body { padding: 1.25rem 1.25rem 1.5rem; text-align: center; }
+.card-body h2 { font-size: 1.15rem; margin-bottom: 0.35rem; color: #111; }
+.card-body p { font-size: 0.9rem; color: #666; margin-bottom: 1rem; }
+
+.btn-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 14px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+.btn-download:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.45);
+}
+.btn-download:active { transform: translateY(0); }
+
+.footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-size: 0.85rem;
+  color: #999;
+  border-top: 1px solid #e4e7eb;
+  background: #fff;
+}
+
+@media (min-width: 700px) {
+  .container {
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+@media (min-width: 1000px) {
+  .container {
+    max-width: 1100px;
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
