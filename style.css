@@ -1,22 +1,81 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+:root {
+  --bg: #0a0e14;
+  --bg-soft: #111823;
+  --card: #151d29;
+  --text: #f5f7fa;
+  --muted: #9aa7b8;
+  --blue: #3b82f6;
+  --blue-dark: #2563eb;
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+html { scroll-behavior: smooth; }
+
 body {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: #f0f2f5;
-  color: #1a1a1a;
+  background: var(--bg);
+  color: var(--text);
   line-height: 1.6;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
+  position: relative;
 }
 
+/* ===== Latar animasi ===== */
+.bg-animation {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bg-animation span {
+  position: absolute;
+  display: block;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.18), transparent 70%);
+  animation: float 18s infinite ease-in-out;
+  filter: blur(10px);
+}
+.bg-animation span:nth-child(1) { top: -80px; left: -60px; animation-delay: 0s; }
+.bg-animation span:nth-child(2) { top: 20%; right: -100px; animation-delay: 3s; width: 380px; height: 380px; }
+.bg-animation span:nth-child(3) { bottom: 10%; left: 10%; animation-delay: 6s; }
+.bg-animation span:nth-child(4) { bottom: -100px; right: 20%; animation-delay: 9s; width: 340px; height: 340px; }
+.bg-animation span:nth-child(5) { top: 45%; left: 40%; animation-delay: 12s; width: 260px; height: 260px; }
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -50px) scale(1.1); }
+  66% { transform: translate(-30px, 40px) scale(0.95); }
+}
+
+/* Konten di atas latar */
+header, main, section, footer { position: relative; z-index: 1; }
+
+/* ===== Topbar ===== */
 .topbar {
   text-align: center;
-  padding: 2.5rem 1rem 1.5rem;
+  padding: 3rem 1rem 1.5rem;
 }
-.topbar h1 { font-size: clamp(1.5rem, 4vw, 2.25rem); margin-bottom: 0.25rem; }
-.topbar p { color: #666; font-size: 0.95rem; }
+.topbar h1 {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #ffffff, #60a5fa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.35rem;
+}
+.topbar p { color: var(--muted); font-size: 0.95rem; }
 
+/* ===== Container ===== */
 .container {
   width: 100%;
   max-width: 520px;
@@ -28,22 +87,52 @@ body {
   flex: 1;
 }
 
+/* ===== Kartu ===== */
 .card {
-  background: #ffffff;
-  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
-.card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12); }
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 16px 40px rgba(37, 99, 235, 0.28);
+}
 
-.card-image { width: 100%; aspect-ratio: 16 / 10; background: #e4e7eb; overflow: hidden; }
-.card-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+.card:hover .card-image img { transform: scale(1.06); }
 
-.card-body { padding: 1.25rem 1.25rem 1.5rem; text-align: center; }
-.card-body h2 { font-size: 1.15rem; margin-bottom: 0.35rem; color: #111; }
-.card-body p { font-size: 0.9rem; color: #666; margin-bottom: 1rem; }
+.card-body {
+  padding: 1.25rem 1.25rem 1.5rem;
+  text-align: center;
+}
+.card-body h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.35rem;
+  color: var(--text);
+}
+.card-body p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
 
+/* ===== Tombol Unduh ===== */
 .btn-download {
   display: inline-flex;
   align-items: center;
@@ -51,120 +140,141 @@ body {
   gap: 0.4rem;
   width: 100%;
   padding: 0.85rem 1.25rem;
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  background: linear-gradient(135deg, var(--blue), var(--blue-dark));
   color: #fff;
   text-decoration: none;
   font-weight: 600;
   font-size: 1rem;
   border-radius: 14px;
-  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+  position: relative;
+  overflow: hidden;
 }
 .btn-download:hover {
-  background: linear-gradient(135deg, #1d4ed8, #1e40af);
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.45);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.55);
 }
-.btn-download:active { transform: translateY(0); }
+.btn-download:active { transform: translateY(0) scale(0.99); }
 
-/* ============================
-   SOSIAL MEDIA MODERN
-   ============================ */
+/* Efek kilau tombol */
+.btn-download::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+  transition: left 0.6s ease;
+}
+.btn-download:hover::after { left: 100%; }
+
+/* ===== Animasi Reveal ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Delay bertingkat agar muncul berurutan */
+.container .reveal:nth-child(1) { transition-delay: 0.05s; }
+.container .reveal:nth-child(2) { transition-delay: 0.1s; }
+.container .reveal:nth-child(3) { transition-delay: 0.15s; }
+.container .reveal:nth-child(4) { transition-delay: 0.2s; }
+.container .reveal:nth-child(5) { transition-delay: 0.25s; }
+
+/* ===== Sosial Media ===== */
 .social-section {
   max-width: 520px;
-  margin: 0 auto 2.5rem;
-  padding: 1.75rem 1.25rem;
+  margin: 1.5rem auto 3rem;
+  padding: 1.75rem 1.5rem;
   text-align: center;
-  background: #fff;
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 24px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
 }
 .social-section h2 {
   font-size: 1.35rem;
-  margin-bottom: 1.25rem;
-  color: #111;
-  letter-spacing: -0.01em;
+  margin-bottom: 0.35rem;
+  color: var(--text);
+}
+.social-desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
 }
 
+/* Jarak lega antar tombol */
 .social-links {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 1.75rem; /* jarak jauh supaya tidak maksa */
+  padding: 0 0.25rem;
 }
 
 .social-btn {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 0.9rem;
-  padding: 0.9rem 1.1rem;
-  border-radius: 16px;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 18px;
   color: #fff;
   text-decoration: none;
   font-weight: 600;
   overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.3s ease;
 }
-.social-btn:hover {
-  transform: translateY(-3px);
-}
-.social-btn:active {
-  transform: translateY(-1px) scale(0.99);
-}
+.social-btn:hover { transform: translateY(-4px); }
+.social-btn:active { transform: translateY(-1px) scale(0.99); }
 
-/* Ikon bulat kiri */
 .social-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.22);
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.18);
   flex-shrink: 0;
-  transition: transform 0.25s ease, background 0.25s ease;
+  transition: transform 0.3s ease, background 0.3s ease;
 }
 .social-btn:hover .social-icon {
-  transform: scale(1.08) rotate(-4deg);
-  background: rgba(255, 255, 255, 0.32);
+  transform: scale(1.1) rotate(-5deg);
+  background: rgba(255, 255, 255, 0.28);
 }
 
-/* Teks */
 .social-text {
   display: flex;
   flex-direction: column;
   text-align: left;
   line-height: 1.25;
 }
-.social-label {
-  font-size: 1rem;
-  font-weight: 700;
-}
-.social-sub {
-  font-size: 0.78rem;
-  font-weight: 400;
-  opacity: 0.85;
-}
+.social-label { font-size: 1rem; font-weight: 700; }
+.social-sub { font-size: 0.78rem; font-weight: 400; opacity: 0.85; }
 
-/* YouTube */
 .social-btn.youtube {
-  background: linear-gradient(135deg, #ff1e1e 0%, #d90000 100%);
+  background: linear-gradient(135deg, #ff1e1e 0%, #c40000 100%);
   box-shadow: 0 6px 18px rgba(255, 30, 30, 0.35);
 }
 .social-btn.youtube:hover {
-  box-shadow: 0 10px 26px rgba(255, 30, 30, 0.5);
+  box-shadow: 0 12px 28px rgba(255, 30, 30, 0.55);
 }
 
-/* WhatsApp */
 .social-btn.whatsapp {
   background: linear-gradient(135deg, #25d366 0%, #0f9d58 100%);
   box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
 }
 .social-btn.whatsapp:hover {
-  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.5);
+  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.55);
 }
 
-/* Efek kilau saat hover */
 .social-btn::after {
   content: "";
   position: absolute;
@@ -172,28 +282,22 @@ body {
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    120deg,
-    transparent 30%,
-    rgba(255, 255, 255, 0.25) 50%,
-    transparent 70%
-  );
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.25) 50%, transparent 70%);
   transition: left 0.6s ease;
 }
-.social-btn:hover::after {
-  left: 100%;
-}
+.social-btn:hover::after { left: 100%; }
 
+/* ===== Footer ===== */
 .footer {
   text-align: center;
   padding: 1.5rem 1rem;
   font-size: 0.85rem;
-  color: #999;
-  border-top: 1px solid #e4e7eb;
-  background: #fff;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  background: var(--bg-soft);
 }
 
-/* Tablet / Desktop */
+/* ===== Tablet & Desktop ===== */
 @media (min-width: 700px) {
   .container {
     max-width: 900px;
@@ -204,12 +308,12 @@ body {
   .social-links {
     flex-direction: row;
     justify-content: center;
+    gap: 2rem; /* jarak antar tombol di layar lebar */
   }
   .social-btn {
     flex: 1;
-    max-width: 260px;
+    max-width: 240px;
   }
-  .social-text { text-align: left; }
 }
 
 @media (min-width: 1000px) {
