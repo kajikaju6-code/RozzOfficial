@@ -139,15 +139,15 @@
       requestAnimationFrame(step);
     }
 
-    // Ambil counter untuk 5 kartu (gate, gate1, gate2, gate3, gate4)
-    const gateKeys = ['download_gate', 'download_gate1', 'download_gate2', 'download_gate3', 'download_gate4'];
+    // Kunci counter tiap kartu (sesuai nama file gate)
+    const gateKeys = ['gate', 'gate1', 'gate2', 'gate3', 'gate4'];
 
     gateKeys.forEach((key, index) => {
       const el = document.getElementById('count' + (index + 1));
       if (!el) return;
-      fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${key}`)
+      fetch(`https://abacus.jasoncameron.dev/get/${NAMESPACE}/${key}`)
         .then(r => r.json())
-        .then(d => animateNumber(el, d.count || 0))
+        .then(d => animateNumber(el, d.value || 0))
         .catch(() => { el.textContent = '—'; });
     });
   </script>
