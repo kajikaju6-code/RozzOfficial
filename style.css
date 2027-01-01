@@ -352,3 +352,10 @@ header, main, section, footer { position: relative; z-index: 1; }
   color: #60a5fa;
   font-variant-numeric: tabular-nums;
 }
+.card-count {
+  font-size: 0.8rem;
+  color: #60a5fa;
+  font-weight: 600;
+  margin-bottom: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
