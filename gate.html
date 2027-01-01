@@ -34,7 +34,7 @@
 
       <!-- Hitung mundur -->
       <div class="countdown">
-        <span id="countdownNumber">5</span>
+        <span id="countdownNumber">20</span>
         <span class="countdown-label">detik</span>
       </div>
 
@@ -49,12 +49,12 @@
   </main>
 
   <footer class="footer">
-    <p>&copy; 2025 RozzOfficial Script</p>
+    <p>&copy; 2027 RozzOfficial Script</p>
   </footer>
 
   <script>
     // ====== KONFIGURASI ======
-    const DURATION = 5; // detik hitung mundur
+    const DURATION = 20; // detik hitung mundur
     // =========================
 
     const progressBar = document.getElementById('progressBar');
@@ -75,22 +75,26 @@
       remaining--;
       countdownNumber.textContent = remaining;
 
-      if (remaining <= 0) {
-        clearInterval(timer);
-        countdownNumber.textContent = '✓';
-        countdownNumber.classList.add('done');
-        downloadBtn.classList.remove('disabled');
-        downloadBtn.classList.add('active');
-        downloadBtn.textContent = '⬇ Unduh Sekarang';
-      }
-    }, 1000);
+        if (remaining <= 0) {
+    clearInterval(timer);
+    countdownNumber.textContent = '✓';
+    countdownNumber.classList.add('done');
+    downloadBtn.classList.remove('disabled');
+    downloadBtn.classList.add('active');
+    downloadBtn.textContent = '⬇ Unduh Sekarang';
 
-    // Cegah klik sebelum selesai
-    downloadBtn.addEventListener('click', (e) => {
-      if (downloadBtn.classList.contains('disabled')) {
-        e.preventDefault();
-      }
-    });
+    // +1 ke counter saat waktu tunggu selesai
+    fetch('https://api.counterapi.dev/v1/rozz_official_script/total_downloads/up')
+      .catch(() => {});
+  }
+}, 1000); // <-- INI YANG HILANG: penutup setInterval + durasi 1000ms
+
+// Cegah klik sebelum selesai
+downloadBtn.addEventListener('click', (e) => {
+  if (downloadBtn.classList.contains('disabled')) {
+    e.preventDefault();
+  }
+});
   </script>
 
 </body>
