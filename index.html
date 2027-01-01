@@ -18,58 +18,8 @@
     <p>Pilih script yang ingin kalian unduh</p>
   </header>
 
-  <main class="container">
-
-    <article class="card reveal">
-      <div class="card-image"><img src="img1.jpg" alt="Item 1"></div>
-      <div class="card-body">
-        <h2>Ling x Steve</h2>
-        <p>Ling collab dengan minecraft</p>
-        <p class="card-count" id="count1">3 orang mengunduh</p>
-        <a href="gate.html" class="btn-download">⬇ Unduh</a>
-      </div>
-    </article>
-
-    <article class="card reveal">
-      <div class="card-image"><img src="img2.jpg" alt="Item 2"></div>
-      <div class="card-body">
-        <h2>Argus x Ichigo</h2>
-        <p>Argus jadi animek</p>
-        <p class="card-count" id="count2">2 orang mengunduh</p>
-        <a href="gate1.html" class="btn-download">⬇ Unduh</a>
-      </div>
-    </article>
-
-    <article class="card reveal">
-      <div class="card-image"><img src="img3.jpg" alt="Item 3"></div>
-      <div class="card-body">
-        <h2>Ling x Kaneki V1</h2>
-        <p>Anime Tokyo Ghoul</p>
-        <p class="card-count" id="count3">0 orang mengunduh</p>
-        <a href="gate2.html" class="btn-download">⬇ Unduh</a>
-      </div>
-    </article>
-
-    <article class="card reveal">
-      <div class="card-image"><img src="img4.jpg" alt="Item 4"></div>
-      <div class="card-body">
-        <h2>Freya x Silver Wolf</h2>
-        <p>Silver Wolf Character Honkai</p>
-        <p class="card-count" id="count4">2 orang mengunduh</p>
-        <a href="gate3.html" class="btn-download">⬇ Unduh</a>
-      </div>
-    </article>
-
-    <article class="card reveal">
-      <div class="card-image"><img src="img5.jpg" alt="Item 5"></div>
-      <div class="card-body">
-        <h2>Cecilion x Suguru</h2>
-        <p>Cecil x Animek</p>
-        <p class="card-count" id="count5">0 orang mengunduh</p>
-        <a href="gate4.html" class="btn-download">⬇ Unduh</a>
-      </div>
-    </article>
-
+  <main class="container" id="cardContainer">
+    <!-- Kartu akan dibuat otomatis oleh JavaScript -->
   </main>
 
   <!-- SOSIAL MEDIA -->
@@ -78,7 +28,6 @@
     <p class="social-desc">Update terbaru ada di channel berikut</p>
 
     <div class="social-links">
-
       <a href="https://youtube.com/@rozzofficialREAL" target="_blank" rel="noopener" class="social-btn youtube">
         <span class="social-icon">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
@@ -102,7 +51,6 @@
           <span class="social-sub">Ikuti Channel</span>
         </span>
       </a>
-
     </div>
   </section>
 
@@ -111,21 +59,46 @@
   </footer>
 
   <script>
-    // Animasi muncul saat scroll
+    // ========================================================
+    // DAFTAR SCRIPT — TAMBAH ITEM BARU CUKUP DI SINI
+    // ========================================================
+    const scripts = [
+      { title: "Ling x Steve", desc: "Ling collab dengan minecraft", img: "img1.jpg", gate: "gate.html", startCount: 3 },
+      { title: "Argus x Ichigo", desc: "Argus jadi animek", img: "img2.jpg", gate: "gate1.html", startCount: 2 },
+      { title: "Ling x Kaneki V1", desc: "Anime Tokyo Ghoul", img: "img3.jpg", gate: "gate2.html", startCount: 0 },
+      { title: "Freya x Silver Wolf", desc: "Silver Wolf Character Honkai", img: "img4.jpg", gate: "gate3.html", startCount: 2 },
+      { title: "Cecilion x Suguru", desc: "Cecil x Animek", img: "img5.jpg", gate: "gate4.html", startCount: 0 }
+    ];
+    // ========================================================
+
+    const NAMESPACE = 'rozz_official_script';
+    const container = document.getElementById('cardContainer');
+
+    // 1. Buat kartu otomatis
+    scripts.forEach((item, i) => {
+      const article = document.createElement('article');
+      article.className = 'card reveal';
+      article.innerHTML = `
+        <div class="card-image"><img src="${item.img}" alt="${item.title}"></div>
+        <div class="card-body">
+          <h2>${item.title}</h2>
+          <p>${item.desc}</p>
+          <p class="card-count" id="count${i + 1}">${item.startCount} orang mengunduh</p>
+          <a href="${item.gate}" class="btn-download">⬇ Unduh</a>
+        </div>
+      `;
+      container.appendChild(article);
+    });
+
+    // 2. Animasi reveal
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('show');
-        }
+        if (entry.isIntersecting) entry.target.classList.add('show');
       });
     }, { threshold: 0.12 });
-
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-  </script>
 
-  <script>
-    const NAMESPACE = 'rozz_official_script';
-
+    // 3. Fungsi animasi angka
     function animateNumber(el, target) {
       const start = parseInt(el.textContent.replace(/\D/g, '')) || 0;
       const duration = 600;
@@ -139,29 +112,19 @@
       requestAnimationFrame(step);
     }
 
-    // Angka awal dari HTML masing-masing kartu
-    const initialNumbers = [
-      parseInt(document.getElementById('count1').textContent) || 0,
-      parseInt(document.getElementById('count2').textContent) || 0,
-      parseInt(document.getElementById('count3').textContent) || 0,
-      parseInt(document.getElementById('count4').textContent) || 0,
-      parseInt(document.getElementById('count5').textContent) || 0
-    ];
-
-    const gateKeys = ['gate', 'gate1', 'gate2', 'gate3', 'gate4'];
-
-    gateKeys.forEach((key, index) => {
-      const el = document.getElementById('count' + (index + 1));
-      if (!el) return;
+    // 4. Ambil counter dari Abacus (otomatis untuk semua item)
+    scripts.forEach((item, i) => {
+      const el = document.getElementById('count' + (i + 1));
+      // Ambil nama key dari nama file gate (misal "gate1.html" -> "gate1")
+      const key = item.gate.replace('.html', '');
       fetch(`https://abacus.jasoncameron.dev/get/${NAMESPACE}/${key}`)
         .then(r => r.json())
         .then(d => {
-          const serverVal = d.value || 0;
-          const total = initialNumbers[index] + serverVal;
+          const total = item.startCount + (d.value || 0);
           animateNumber(el, total);
         })
         .catch(() => {
-          el.textContent = initialNumbers[index] + ' orang mengunduh';
+          el.textContent = item.startCount + ' orang mengunduh';
         });
     });
   </script>
