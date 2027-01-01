@@ -16,6 +16,11 @@
   <header class="topbar">
     <h1>RozzOfficial Script</h1>
     <p>Pilih script yang ingin kalian unduh</p>
+    
+    <div class="live-stats">
+  <span class="live-dot"></span>
+  <span id="downloadCount">0</span> orang telah mengunduh
+    </div>
   </header>
 
   <main class="container">
@@ -118,5 +123,28 @@
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
   </script>
 
+  <script>
+  const countEl = document.getElementById('downloadCount');
+  const NAMESPACE = 'rozz_official_script';
+  const KEY = 'total_downloads';
+
+  function animateNumber(el, target) {
+    const start = parseInt(el.textContent.replace(/\D/g, '')) || 0;
+    const duration = 600;
+    const startTime = performance.now();
+    function step(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const value = Math.floor(start + (target - start) * progress);
+      el.textContent = value.toLocaleString('id-ID');
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}`)
+    .then(r => r.json())
+    .then(d => animateNumber(countEl, d.count || 0))
+    .catch(() => { countEl.textContent = '—'; });
+  </script>
 </body>
 </html>
