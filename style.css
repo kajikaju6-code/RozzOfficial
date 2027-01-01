@@ -492,3 +492,93 @@ header, main, section, footer { position: relative; z-index: 1; }
     box-shadow: 0 4px 16px rgba(37, 99, 235, 0.5);
   }
 }
+/* ===== TOPBAR + SEARCH ===== */
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+.topbar-title {
+  text-align: left;
+  flex: 1;
+  min-width: 220px;
+}
+.topbar-title h1 { margin-bottom: 0.2rem; }
+.topbar-title p { margin: 0; }
+
+.search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 260px;
+  max-width: 100%;
+}
+.search-input {
+  width: 100%;
+  padding: 0.65rem 2.2rem 0.65rem 2.4rem;
+  background: rgba(21, 29, 41, 0.8);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  border-radius: 999px;
+  color: #f5f7fa;
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  backdrop-filter: blur(10px);
+}
+.search-input::placeholder { color: #6b7a8d; }
+.search-input:focus {
+  border-color: rgba(59, 130, 246, 0.7);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+  background: rgba(21, 29, 41, 0.95);
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.85rem;
+  color: #6b7a8d;
+  display: flex;
+  pointer-events: none;
+  transition: color 0.25s ease;
+}
+.search-input:focus ~ .search-icon { color: #60a5fa; }
+
+.clear-search {
+  position: absolute;
+  right: 0.55rem;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.clear-search.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.clear-search:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.1);
+}
+
+/* Responsif HP: search pindah ke bawah judul */
+@media (max-width: 640px) {
+  .topbar-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .topbar-title { text-align: center; }
+  .search-wrap { width: 100%; }
+}
