@@ -21,16 +21,28 @@
   <!-- MENU KATEGORI -->
   <nav class="category-nav" id="categoryNav">
     <div class="cat-indicator" id="catIndicator"></div>
-    <button class="cat-btn active" data-filter="custom-skin">Custom Skin</button>
-    <button class="cat-btn" data-filter="skin-official">Skin Official</button>
-    <button class="cat-btn" data-filter="map">Map</button>
-    <button class="cat-btn" data-filter="recall">Recall</button>
-    <button class="cat-btn" data-filter="emote">Emote</button>
-    <button class="cat-btn" data-filter="lainnya">Lainnya</button>
+    <button class="cat-btn active" data-filter="custom-skin">
+      <span class="cat-icon">🎨</span> Custom Skin
+    </button>
+    <button class="cat-btn" data-filter="skin-official">
+      <span class="cat-icon">✨</span> Skin Official
+    </button>
+    <button class="cat-btn" data-filter="map">
+      <span class="cat-icon">🗺️</span> Map
+    </button>
+    <button class="cat-btn" data-filter="recall">
+      <span class="cat-icon">🔄</span> Recall
+    </button>
+    <button class="cat-btn" data-filter="emote">
+      <span class="cat-icon">😀</span> Emote
+    </button>
+    <button class="cat-btn" data-filter="lainnya">
+      <span class="cat-icon">📦</span> Lainnya
+    </button>
   </nav>
 
   <main class="container" id="cardContainer">
-    <!-- Kartu dibuat otomatis -->
+    <!-- Kartu otomatis dari JS -->
   </main>
 
   <!-- SOSIAL MEDIA -->
@@ -72,7 +84,7 @@
   <script>
     // ========================================================
     // DAFTAR SCRIPT
-    // Tambah item baru: cat = custom-skin | skin-official | map | recall | emote | lainnya
+    // cat: custom-skin | skin-official | map | recall | emote | lainnya
     // ========================================================
     const scripts = [
       { title: "Ling x Steve", desc: "Ling collab dengan minecraft", img: "img1.jpg", gate: "gate.html", startCount: 3, cat: "custom-skin" },
@@ -90,7 +102,6 @@
       const article = document.createElement('article');
       article.className = 'card';
       article.dataset.cat = item.cat;
-      article.style.animationDelay = `${i * 0.07}s`;
       article.innerHTML = `
         <div class="card-image"><img src="${item.img}" alt="${item.title}"></div>
         <div class="card-body">
@@ -103,7 +114,7 @@
       container.appendChild(article);
     });
 
-    // 2. Animasi reveal untuk section bawah
+    // 2. Animasi reveal section bawah
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) entry.target.classList.add('show');
@@ -111,7 +122,7 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-    // 3. Animasi angka counter
+    // 3. Counter angka
     function animateNumber(el, target) {
       const start = parseInt(el.textContent.replace(/\D/g, '')) || 0;
       const duration = 700;
@@ -139,11 +150,12 @@
         });
     });
 
-    // 4. Filter kategori + indikator geser + animasi kartu
+    // 4. Filter kategori + indikator + ripple
     const catBtns = document.querySelectorAll('.cat-btn');
     const indicator = document.getElementById('catIndicator');
 
     function moveIndicator(btn) {
+      if (window.innerWidth <= 640) return;
       indicator.style.width = `${btn.offsetWidth}px`;
       indicator.style.transform = `translateX(${btn.offsetLeft}px)`;
     }
@@ -154,21 +166,18 @@
 
       allCards.forEach(card => {
         const match = card.dataset.cat === filter;
-
-        card.classList.remove('card-out', 'card-in');
+        card.style.display = 'none';
+        card.classList.remove('card-in');
 
         if (match) {
           card.style.display = 'flex';
-          void card.offsetWidth; // reflow agar animasi ulang
+          void card.offsetWidth;
           card.classList.add('card-in');
-          card.style.animationDelay = `${visibleIndex * 0.06}s`;
+          card.style.animationDelay = `${visibleIndex * 0.07}s`;
           visibleIndex++;
-        } else {
-          card.style.display = 'none';
         }
       });
 
-      // Jika tidak ada kartu di kategori itu, tampilkan pesan kosong
       const existingEmpty = document.getElementById('emptyState');
       if (existingEmpty) existingEmpty.remove();
 
@@ -182,7 +191,18 @@
     }
 
     catBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        // Ripple effect
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple';
+        const rect = btn.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+        ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+        btn.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+
         catBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         moveIndicator(btn);
@@ -190,12 +210,12 @@
       });
     });
 
-    // Inisialisasi indikator & filter awal
     window.addEventListener('load', () => {
       const activeBtn = document.querySelector('.cat-btn.active');
       if (activeBtn) moveIndicator(activeBtn);
       filterCards('custom-skin');
     });
+
     window.addEventListener('resize', () => {
       const activeBtn = document.querySelector('.cat-btn.active');
       if (activeBtn) moveIndicator(activeBtn);
