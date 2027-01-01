@@ -19,7 +19,8 @@
   </header>
 
   <!-- MENU KATEGORI -->
-  <nav class="category-nav">
+  <nav class="category-nav" id="categoryNav">
+    <div class="cat-indicator" id="catIndicator"></div>
     <button class="cat-btn active" data-filter="custom-skin">Custom Skin</button>
     <button class="cat-btn" data-filter="skin-official">Skin Official</button>
     <button class="cat-btn" data-filter="map">Map</button>
@@ -29,7 +30,7 @@
   </nav>
 
   <main class="container" id="cardContainer">
-    <!-- Kartu dibuat otomatis oleh JavaScript -->
+    <!-- Kartu dibuat otomatis -->
   </main>
 
   <!-- SOSIAL MEDIA -->
@@ -71,7 +72,7 @@
   <script>
     // ========================================================
     // DAFTAR SCRIPT
-    // Tambah "cat" sesuai kategori: custom-skin, skin-official, map, recall, emote, lainnya
+    // Tambah item baru: cat = custom-skin | skin-official | map | recall | emote | lainnya
     // ========================================================
     const scripts = [
       { title: "Ling x Steve", desc: "Ling collab dengan minecraft", img: "img1.jpg", gate: "gate.html", startCount: 3, cat: "custom-skin" },
@@ -84,11 +85,12 @@
     const NAMESPACE = 'rozz_official_script';
     const container = document.getElementById('cardContainer');
 
-    // 1. Buat kartu otomatis (semua item)
+    // 1. Buat kartu otomatis
     scripts.forEach((item, i) => {
       const article = document.createElement('article');
-      article.className = 'card reveal';
+      article.className = 'card';
       article.dataset.cat = item.cat;
+      article.style.animationDelay = `${i * 0.07}s`;
       article.innerHTML = `
         <div class="card-image"><img src="${item.img}" alt="${item.title}"></div>
         <div class="card-body">
@@ -101,7 +103,7 @@
       container.appendChild(article);
     });
 
-    // 2. Animasi reveal
+    // 2. Animasi reveal untuk section bawah
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) entry.target.classList.add('show');
@@ -109,10 +111,10 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-    // 3. Animasi angka
+    // 3. Animasi angka counter
     function animateNumber(el, target) {
       const start = parseInt(el.textContent.replace(/\D/g, '')) || 0;
-      const duration = 600;
+      const duration = 700;
       const startTime = performance.now();
       function step(now) {
         const progress = Math.min((now - startTime) / duration, 1);
@@ -123,7 +125,6 @@
       requestAnimationFrame(step);
     }
 
-    // 4. Ambil counter dari Abacus
     scripts.forEach((item, i) => {
       const el = document.getElementById('count' + (i + 1));
       const key = item.gate.replace('.html', '');
@@ -138,30 +139,67 @@
         });
     });
 
-    // 5. Filter Menu Kategori
+    // 4. Filter kategori + indikator geser + animasi kartu
     const catBtns = document.querySelectorAll('.cat-btn');
-    const cards = document.querySelectorAll('.card');
+    const indicator = document.getElementById('catIndicator');
+
+    function moveIndicator(btn) {
+      indicator.style.width = `${btn.offsetWidth}px`;
+      indicator.style.transform = `translateX(${btn.offsetLeft}px)`;
+    }
 
     function filterCards(filter) {
-      cards.forEach(card => {
-        if (card.dataset.cat === filter) {
-          card.classList.remove('hide');
+      const allCards = document.querySelectorAll('.card');
+      let visibleIndex = 0;
+
+      allCards.forEach(card => {
+        const match = card.dataset.cat === filter;
+
+        card.classList.remove('card-out', 'card-in');
+
+        if (match) {
+          card.style.display = 'flex';
+          void card.offsetWidth; // reflow agar animasi ulang
+          card.classList.add('card-in');
+          card.style.animationDelay = `${visibleIndex * 0.06}s`;
+          visibleIndex++;
         } else {
-          card.classList.add('hide');
+          card.style.display = 'none';
         }
       });
+
+      // Jika tidak ada kartu di kategori itu, tampilkan pesan kosong
+      const existingEmpty = document.getElementById('emptyState');
+      if (existingEmpty) existingEmpty.remove();
+
+      if (visibleIndex === 0) {
+        const empty = document.createElement('p');
+        empty.id = 'emptyState';
+        empty.className = 'empty-state';
+        empty.textContent = 'Belum ada script di kategori ini.';
+        container.appendChild(empty);
+      }
     }
 
     catBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         catBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
+        moveIndicator(btn);
         filterCards(btn.dataset.filter);
       });
     });
 
-    // Default: tampilkan custom-skin
-    filterCards('custom-skin');
+    // Inisialisasi indikator & filter awal
+    window.addEventListener('load', () => {
+      const activeBtn = document.querySelector('.cat-btn.active');
+      if (activeBtn) moveIndicator(activeBtn);
+      filterCards('custom-skin');
+    });
+    window.addEventListener('resize', () => {
+      const activeBtn = document.querySelector('.cat-btn.active');
+      if (activeBtn) moveIndicator(activeBtn);
+    });
   </script>
 </body>
 </html>
