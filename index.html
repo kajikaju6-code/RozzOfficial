@@ -16,11 +16,6 @@
   <header class="topbar">
     <h1>RozzOfficial Script</h1>
     <p>Pilih script yang ingin kalian unduh</p>
-    
-    <div class="live-stats">
-  <span class="live-dot"></span>
-  <span id="downloadCount">0</span> orang telah mengunduh
-    </div>
   </header>
 
   <main class="container">
@@ -30,6 +25,7 @@
       <div class="card-body">
         <h2>Ling x Steve</h2>
         <p>Ling collab dengan minecraft</p>
+        <p class="card-count" id="count1">0 orang mengunduh</p>
         <a href="gate.html" class="btn-download">⬇ Unduh</a>
       </div>
     </article>
@@ -39,6 +35,7 @@
       <div class="card-body">
         <h2>Argus x Ichigo</h2>
         <p>Argus jadi animek</p>
+        <p class="card-count" id="count2">0 orang mengunduh</p>
         <a href="gate1.html" class="btn-download">⬇ Unduh</a>
       </div>
     </article>
@@ -48,6 +45,7 @@
       <div class="card-body">
         <h2>Ling x Kaneki V1</h2>
         <p>Anime Tokyo Ghoul</p>
+        <p class="card-count" id="count3">0 orang mengunduh</p>
         <a href="gate2.html" class="btn-download">⬇ Unduh</a>
       </div>
     </article>
@@ -57,6 +55,7 @@
       <div class="card-body">
         <h2>Item Keempat</h2>
         <p>Deskripsi singkat item keempat.</p>
+        <p class="card-count" id="count4">0 orang mengunduh</p>
         <a href="gate3.html" class="btn-download">⬇ Unduh</a>
       </div>
     </article>
@@ -66,6 +65,7 @@
       <div class="card-body">
         <h2>Item Kelima</h2>
         <p>Deskripsi singkat item kelima.</p>
+        <p class="card-count" id="count5">0 orang mengunduh</p>
         <a href="gate4.html" class="btn-download">⬇ Unduh</a>
       </div>
     </article>
@@ -124,27 +124,32 @@
   </script>
 
   <script>
-  const countEl = document.getElementById('downloadCount');
-  const NAMESPACE = 'rozz_official_script';
-  const KEY = 'total_downloads';
+    const NAMESPACE = 'rozz_official_script';
 
-  function animateNumber(el, target) {
-    const start = parseInt(el.textContent.replace(/\D/g, '')) || 0;
-    const duration = 600;
-    const startTime = performance.now();
-    function step(now) {
-      const progress = Math.min((now - startTime) / duration, 1);
-      const value = Math.floor(start + (target - start) * progress);
-      el.textContent = value.toLocaleString('id-ID');
-      if (progress < 1) requestAnimationFrame(step);
+    function animateNumber(el, target) {
+      const start = parseInt(el.textContent.replace(/\D/g, '')) || 0;
+      const duration = 600;
+      const startTime = performance.now();
+      function step(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const value = Math.floor(start + (target - start) * progress);
+        el.textContent = value.toLocaleString('id-ID') + ' orang mengunduh';
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
     }
-    requestAnimationFrame(step);
-  }
 
-  fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}`)
-    .then(r => r.json())
-    .then(d => animateNumber(countEl, d.count || 0))
-    .catch(() => { countEl.textContent = '—'; });
+    // Ambil counter untuk 5 kartu (gate, gate1, gate2, gate3, gate4)
+    const gateKeys = ['download_gate', 'download_gate1', 'download_gate2', 'download_gate3', 'download_gate4'];
+
+    gateKeys.forEach((key, index) => {
+      const el = document.getElementById('count' + (index + 1));
+      if (!el) return;
+      fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${key}`)
+        .then(r => r.json())
+        .then(d => animateNumber(el, d.count || 0))
+        .catch(() => { el.textContent = '—'; });
+    });
   </script>
 </body>
 </html>
