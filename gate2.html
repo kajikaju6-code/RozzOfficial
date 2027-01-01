@@ -55,6 +55,7 @@
   <script>
     // ====== KONFIGURASI ======
     const DURATION = 20; // detik hitung mundur
+    const COUNTER_KEY = 'download_gate2'; // counter khusus gate.html
     // =========================
 
     const progressBar = document.getElementById('progressBar');
@@ -75,26 +76,26 @@
       remaining--;
       countdownNumber.textContent = remaining;
 
-        if (remaining <= 0) {
-    clearInterval(timer);
-    countdownNumber.textContent = '✓';
-    countdownNumber.classList.add('done');
-    downloadBtn.classList.remove('disabled');
-    downloadBtn.classList.add('active');
-    downloadBtn.textContent = '⬇ Unduh Sekarang';
+      if (remaining <= 0) {
+        clearInterval(timer);
+        countdownNumber.textContent = '✓';
+        countdownNumber.classList.add('done');
+        downloadBtn.classList.remove('disabled');
+        downloadBtn.classList.add('active');
+        downloadBtn.textContent = '⬇ Unduh Sekarang';
 
-    // +1 ke counter saat waktu tunggu selesai
-    fetch('https://api.counterapi.dev/v1/rozz_official_script/total_downloads/up')
-      .catch(() => {});
-  }
-}, 1000); // <-- INI YANG HILANG: penutup setInterval + durasi 1000ms
+        // +1 ke counter saat waktu tunggu selesai
+        fetch(`https://api.counterapi.dev/v1/rozz_official_script/${COUNTER_KEY}/up`)
+          .catch(() => {});
+      }
+    }, 1000);
 
-// Cegah klik sebelum selesai
-downloadBtn.addEventListener('click', (e) => {
-  if (downloadBtn.classList.contains('disabled')) {
-    e.preventDefault();
-  }
-});
+    // Cegah klik sebelum selesai
+    downloadBtn.addEventListener('click', (e) => {
+      if (downloadBtn.classList.contains('disabled')) {
+        e.preventDefault();
+      }
+    });
   </script>
 
 </body>
