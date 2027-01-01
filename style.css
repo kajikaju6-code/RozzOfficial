@@ -622,3 +622,8 @@ button, input { font-family:inherit; }
 @media (prefers-reduced-motion:reduce) {
   *, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
 }
+
+.card-info { margin:.5rem 0 .75rem; border-top:1px solid var(--border); padding-top:.6rem; font-size:.8rem; }
+.card-info div { display:flex; justify-content:space-between; gap:1rem; }
+.card-info dt { color:var(--muted); }
+.card-info dd { font-weight:600; text-align:right; }
