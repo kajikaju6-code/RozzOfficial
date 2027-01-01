@@ -25,7 +25,7 @@
       <div class="card-body">
         <h2>Ling x Steve</h2>
         <p>Ling collab dengan minecraft</p>
-        <p class="card-count" id="count1">0 orang mengunduh</p>
+        <p class="card-count" id="count1">3 orang mengunduh</p>
         <a href="gate.html" class="btn-download">⬇ Unduh</a>
       </div>
     </article>
@@ -35,7 +35,7 @@
       <div class="card-body">
         <h2>Argus x Ichigo</h2>
         <p>Argus jadi animek</p>
-        <p class="card-count" id="count2">0 orang mengunduh</p>
+        <p class="card-count" id="count2">2 orang mengunduh</p>
         <a href="gate1.html" class="btn-download">⬇ Unduh</a>
       </div>
     </article>
@@ -55,7 +55,7 @@
       <div class="card-body">
         <h2>Freya x Silver Wolf</h2>
         <p>Silver Wolf Character Honkai</p>
-        <p class="card-count" id="count4">0 orang mengunduh</p>
+        <p class="card-count" id="count4">2 orang mengunduh</p>
         <a href="gate3.html" class="btn-download">⬇ Unduh</a>
       </div>
     </article>
@@ -139,7 +139,15 @@
       requestAnimationFrame(step);
     }
 
-    // Kunci counter tiap kartu (sesuai nama file gate)
+    // Angka awal dari HTML masing-masing kartu
+    const initialNumbers = [
+      parseInt(document.getElementById('count1').textContent) || 0,
+      parseInt(document.getElementById('count2').textContent) || 0,
+      parseInt(document.getElementById('count3').textContent) || 0,
+      parseInt(document.getElementById('count4').textContent) || 0,
+      parseInt(document.getElementById('count5').textContent) || 0
+    ];
+
     const gateKeys = ['gate', 'gate1', 'gate2', 'gate3', 'gate4'];
 
     gateKeys.forEach((key, index) => {
@@ -147,8 +155,14 @@
       if (!el) return;
       fetch(`https://abacus.jasoncameron.dev/get/${NAMESPACE}/${key}`)
         .then(r => r.json())
-        .then(d => animateNumber(el, d.value || 0))
-        .catch(() => { el.textContent = '—'; });
+        .then(d => {
+          const serverVal = d.value || 0;
+          const total = initialNumbers[index] + serverVal;
+          animateNumber(el, total);
+        })
+        .catch(() => {
+          el.textContent = initialNumbers[index] + ' orang mengunduh';
+        });
     });
   </script>
 </body>
