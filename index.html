@@ -18,8 +18,18 @@
     <p>Pilih script yang ingin kalian unduh</p>
   </header>
 
+  <!-- MENU KATEGORI -->
+  <nav class="category-nav">
+    <button class="cat-btn active" data-filter="custom-skin">Custom Skin</button>
+    <button class="cat-btn" data-filter="skin-official">Skin Official</button>
+    <button class="cat-btn" data-filter="map">Map</button>
+    <button class="cat-btn" data-filter="recall">Recall</button>
+    <button class="cat-btn" data-filter="emote">Emote</button>
+    <button class="cat-btn" data-filter="lainnya">Lainnya</button>
+  </nav>
+
   <main class="container" id="cardContainer">
-    <!-- Kartu akan dibuat otomatis oleh JavaScript -->
+    <!-- Kartu dibuat otomatis oleh JavaScript -->
   </main>
 
   <!-- SOSIAL MEDIA -->
@@ -60,24 +70,25 @@
 
   <script>
     // ========================================================
-    // DAFTAR SCRIPT — TAMBAH ITEM BARU CUKUP DI SINI
+    // DAFTAR SCRIPT
+    // Tambah "cat" sesuai kategori: custom-skin, skin-official, map, recall, emote, lainnya
     // ========================================================
     const scripts = [
-      { title: "Ling x Steve", desc: "Ling collab dengan minecraft", img: "img1.jpg", gate: "gate.html", startCount: 3 },
-      { title: "Argus x Ichigo", desc: "Argus jadi animek", img: "img2.jpg", gate: "gate1.html", startCount: 2 },
-      { title: "Ling x Kaneki V1", desc: "Anime Tokyo Ghoul", img: "img3.jpg", gate: "gate2.html", startCount: 0 },
-      { title: "Freya x Silver Wolf", desc: "Silver Wolf Character Honkai", img: "img4.jpg", gate: "gate3.html", startCount: 2 },
-      { title: "Cecilion x Suguru", desc: "Cecil x Animek", img: "img5.jpg", gate: "gate4.html", startCount: 0 }
+      { title: "Ling x Steve", desc: "Ling collab dengan minecraft", img: "img1.jpg", gate: "gate.html", startCount: 3, cat: "custom-skin" },
+      { title: "Argus x Ichigo", desc: "Argus jadi animek", img: "img2.jpg", gate: "gate1.html", startCount: 2, cat: "custom-skin" },
+      { title: "Ling x Kaneki V1", desc: "Anime Tokyo Ghoul", img: "img3.jpg", gate: "gate2.html", startCount: 0, cat: "custom-skin" },
+      { title: "Freya x Silver Wolf", desc: "Silver Wolf Character Honkai", img: "img4.jpg", gate: "gate3.html", startCount: 2, cat: "custom-skin" },
+      { title: "Cecilion x Suguru", desc: "Cecil x Animek", img: "img5.jpg", gate: "gate4.html", startCount: 0, cat: "custom-skin" }
     ];
-    // ========================================================
 
     const NAMESPACE = 'rozz_official_script';
     const container = document.getElementById('cardContainer');
 
-    // 1. Buat kartu otomatis
+    // 1. Buat kartu otomatis (semua item)
     scripts.forEach((item, i) => {
       const article = document.createElement('article');
       article.className = 'card reveal';
+      article.dataset.cat = item.cat;
       article.innerHTML = `
         <div class="card-image"><img src="${item.img}" alt="${item.title}"></div>
         <div class="card-body">
@@ -98,7 +109,7 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-    // 3. Fungsi animasi angka
+    // 3. Animasi angka
     function animateNumber(el, target) {
       const start = parseInt(el.textContent.replace(/\D/g, '')) || 0;
       const duration = 600;
@@ -112,10 +123,9 @@
       requestAnimationFrame(step);
     }
 
-    // 4. Ambil counter dari Abacus (otomatis untuk semua item)
+    // 4. Ambil counter dari Abacus
     scripts.forEach((item, i) => {
       const el = document.getElementById('count' + (i + 1));
-      // Ambil nama key dari nama file gate (misal "gate1.html" -> "gate1")
       const key = item.gate.replace('.html', '');
       fetch(`https://abacus.jasoncameron.dev/get/${NAMESPACE}/${key}`)
         .then(r => r.json())
@@ -127,6 +137,31 @@
           el.textContent = item.startCount + ' orang mengunduh';
         });
     });
+
+    // 5. Filter Menu Kategori
+    const catBtns = document.querySelectorAll('.cat-btn');
+    const cards = document.querySelectorAll('.card');
+
+    function filterCards(filter) {
+      cards.forEach(card => {
+        if (card.dataset.cat === filter) {
+          card.classList.remove('hide');
+        } else {
+          card.classList.add('hide');
+        }
+      });
+    }
+
+    catBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        catBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterCards(btn.dataset.filter);
+      });
+    });
+
+    // Default: tampilkan custom-skin
+    filterCards('custom-skin');
   </script>
 </body>
 </html>
