@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RozzOfficial Script</title>
+  <meta name="description" content="Unduh script custom skin dan lainnya dari RozzOfficial.">
+  <meta property="og:title" content="RozzOfficial Script">
+  <meta property="og:description" content="Unduh script custom skin dan lainnya dari RozzOfficial.">
+  <meta name="theme-color" content="#0d1220">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ffb224'/><text x='16' y='23' font-size='20' font-weight='900' font-family='Arial' text-anchor='middle' fill='%230d1220'>R</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -37,23 +44,18 @@
   <!-- MENU KATEGORI -->
   <nav class="category-nav" id="categoryNav">
     <div class="cat-indicator" id="catIndicator"></div>
-    <button class="cat-btn active" data-filter="custom-skin">
-      <span class="cat-icon">🎨</span> Custom Skin
+    <button class="cat-btn active" data-filter="semua">Semua</button>
+    <button class="cat-btn" data-filter="custom-skin"> Custom Skin
     </button>
-    <button class="cat-btn" data-filter="skin-official">
-      <span class="cat-icon">✨</span> Skin Official
+    <button class="cat-btn" data-filter="skin-official"> Skin Official
     </button>
-    <button class="cat-btn" data-filter="map">
-      <span class="cat-icon">🗺️</span> Map
+    <button class="cat-btn" data-filter="map"> Map
     </button>
-    <button class="cat-btn" data-filter="recall">
-      <span class="cat-icon">🔄</span> Recall
+    <button class="cat-btn" data-filter="recall"> Recall
     </button>
-    <button class="cat-btn" data-filter="emote">
-      <span class="cat-icon">😀</span> Emote
+    <button class="cat-btn" data-filter="emote"> Emote
     </button>
-    <button class="cat-btn" data-filter="lainnya">
-      <span class="cat-icon">📦</span> Lainnya
+    <button class="cat-btn" data-filter="lainnya"> Lainnya
     </button>
   </nav>
 
@@ -97,11 +99,11 @@
 
   <script>
     const scripts = [
-      { title: "Ling x Steve", desc: "Ling collab dengan minecraft", img: "img1.jpg", gate: "gate.html", startCount: 3, cat: "custom-skin" },
-      { title: "Argus x Ichigo", desc: "Argus jadi animek", img: "img2.jpg", gate: "gate1.html", startCount: 2, cat: "custom-skin" },
-      { title: "Ling x Kaneki V1", desc: "Anime Tokyo Ghoul", img: "img3.jpg", gate: "gate2.html", startCount: 0, cat: "custom-skin" },
-      { title: "Freya x Silver Wolf", desc: "Silver Wolf Character Honkai", img: "img4.jpg", gate: "gate3.html", startCount: 2, cat: "custom-skin" },
-      { title: "Cecilion x Suguru", desc: "Cecil x Animek", img: "img5.jpg", gate: "gate4.html", startCount: 0, cat: "custom-skin" }
+      { title: "Ling x Steve", desc: "Ling kolaborasi dengan Minecraft", img: "img1.jpg", gate: "gate.html", startCount: 3, cat: "custom-skin" },
+      { title: "Argus x Ichigo", desc: "Argus versi anime", img: "img2.jpg", gate: "gate1.html", startCount: 2, cat: "custom-skin" },
+      { title: "Ling x Kaneki V1", desc: "Skin anime Tokyo Ghoul", img: "img3.jpg", gate: "gate2.html", startCount: 0, cat: "custom-skin" },
+      { title: "Freya x Silver Wolf", desc: "Karakter Silver Wolf dari Honkai", img: "img4.jpg", gate: "gate3.html", startCount: 2, cat: "custom-skin" },
+      { title: "Cecilion x Suguru", desc: "Cecilion versi anime", img: "img5.jpg", gate: "gate4.html", startCount: 0, cat: "custom-skin" }
     ];
 
     const NAMESPACE = 'rozz_official_script';
@@ -115,12 +117,12 @@
       article.dataset.title = item.title.toLowerCase();
       article.dataset.desc = item.desc.toLowerCase();
       article.innerHTML = `
-        <div class="card-image"><img src="${item.img}" alt="${item.title}"></div>
+        <div class="card-image"><img src="${item.img}" alt="${item.title}" loading="lazy"></div>
         <div class="card-body">
           <h2>${item.title}</h2>
           <p>${item.desc}</p>
           <p class="card-count" id="count${i + 1}">${item.startCount} orang mengunduh</p>
-          <a href="${item.gate}" class="btn-download">⬇ Unduh</a>
+          <a href="${item.gate}" class="btn-download">Unduh script</a>
         </div>
       `;
       container.appendChild(article);
@@ -163,7 +165,7 @@
     const searchInput = document.getElementById('searchInput');
     const clearSearch = document.getElementById('clearSearch');
 
-    let activeCategory = 'custom-skin';
+    let activeCategory = 'semua';
 
     function moveIndicator(btn) {
       if (window.innerWidth <= 640) return;
@@ -177,7 +179,7 @@
       let visibleIndex = 0;
 
       allCards.forEach(card => {
-        const matchCategory = card.dataset.cat === activeCategory;
+        const matchCategory = activeCategory === 'semua' || card.dataset.cat === activeCategory;
         const matchSearch = query === '' ||
           card.dataset.title.includes(query) ||
           card.dataset.desc.includes(query);
