@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menyiapkan Unduhan — RozzOfficial Script</title>
+  <link rel="stylesheet" href="gate.css">
+</head>
+<body>
+
+  <!-- Latar animasi -->
+  <div class="bg-animation">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <main class="gate-wrapper">
+
+    <div class="gate-card">
+      <div class="gate-icon">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+      </div>
+
+      <h1>Menyiapkan File</h1>
+      <p class="gate-sub">Harap tunggu sebentar, file kamu sedang disiapkan.</p>
+
+      <!-- Progress bar -->
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <!-- Hitung mundur -->
+      <div class="countdown">
+        <span id="countdownNumber">20</span>
+        <span class="countdown-label">detik</span>
+      </div>
+
+      <!-- Tombol unduh (muncul setelah selesai) -->
+      <a href="https://sfl.gl/trbmCT" id="downloadBtn" class="gate-btn disabled" target="_blank" rel="noopener">
+        ⬇ Unduh Sekarang
+      </a>
+
+      <a href="index.html" class="gate-back">← Kembali ke halaman utama</a>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2027 RozzOfficial Script</p>
+  </footer>
+
+  <script>
+    // ====== KONFIGURASI ======
+    const DURATION = 20; // detik hitung mundur
+    const COUNTER_KEY = 'download_gate'; // counter khusus gate.html
+    // =========================
+
+    const progressBar = document.getElementById('progressBar');
+    const countdownNumber = document.getElementById('countdownNumber');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    let remaining = DURATION;
+    countdownNumber.textContent = remaining;
+
+    // Progress bar animasi
+    progressBar.style.transition = `width ${DURATION}s linear`;
+    requestAnimationFrame(() => {
+      progressBar.style.width = '100%';
+    });
+
+    // Hitung mundur
+    const timer = setInterval(() => {
+      remaining--;
+      countdownNumber.textContent = remaining;
+
+      if (remaining <= 0) {
+        clearInterval(timer);
+        countdownNumber.textContent = '✓';
+        countdownNumber.classList.add('done');
+        downloadBtn.classList.remove('disabled');
+        downloadBtn.classList.add('active');
+        downloadBtn.textContent = '⬇ Unduh Sekarang';
+
+        // +1 ke counter saat waktu tunggu selesai
+        fetch('https://abacus.jasoncameron.dev/hit/rozz_official_script/gate').catch(() => {});
+      }
+    }, 1000);
+
+    // Cegah klik sebelum selesai
+    downloadBtn.addEventListener('click', (e) => {
+      if (downloadBtn.classList.contains('disabled')) {
+        e.preventDefault();
+      }
+    });
+  </script>
+
+</body>
+</html>
