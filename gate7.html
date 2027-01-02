@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Menyiapkan Unduhan — RozzOfficial Script</title>
   <link rel="stylesheet" href="gate.css">
+  <style>
+    .gate-options { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem; }
+    .gate-options .gate-btn { margin: 0; }
+  </style>
 </head>
 <body>
 
@@ -25,7 +29,7 @@
       </div>
 
       <h1>Menyiapkan File</h1>
-      <p class="gate-sub">Harap tunggu sebentar, file kamu sedang disiapkan.</p>
+      <p class="gate-sub">Harap tunggu sebentar, lalu pilih versi yang kamu mau.</p>
 
       <!-- Progress bar -->
       <div class="progress-wrap">
@@ -38,10 +42,13 @@
         <span class="countdown-label">detik</span>
       </div>
 
-      <!-- Tombol unduh (muncul setelah selesai) -->
-      <a href="https://sfl.gl/71qvjFg" id="downloadBtn" class="gate-btn disabled" target="_blank" rel="noopener">
-        ⬇ Unduh Sekarang
-      </a>
+      <!-- GANTI href dengan link masing-masing -->
+      <div class="gate-options">
+        <a href="https://sfl.gl/ZAG47bBq" class="gate-btn disabled" target="_blank" rel="noopener">Replace Default</a>
+        <a href="https://sfl.gl/kgDyA8" class="gate-btn disabled" target="_blank" rel="noopener">Replace Basic</a>
+        <a href="https://sfl.gl/wCUd4wD" class="gate-btn disabled" target="_blank" rel="noopener">Replace Elite</a>
+        <a href="https://sfl.gl/QBaGm" class="gate-btn disabled" target="_blank" rel="noopener">Replace Season</a>
+      </div>
 
       <a href="index.html" class="gate-back">← Kembali ke halaman utama</a>
     </div>
@@ -53,25 +60,19 @@
   </footer>
 
   <script>
-    // ====== KONFIGURASI ======
     const DURATION = 20; // detik hitung mundur
-    const COUNTER_KEY = 'download_gate'; // counter khusus gate.html
-    // =========================
+    const COUNTER_KEY = 'gate7'; // samakan dengan nama file gate
 
     const progressBar = document.getElementById('progressBar');
     const countdownNumber = document.getElementById('countdownNumber');
-    const downloadBtn = document.getElementById('downloadBtn');
+    const buttons = document.querySelectorAll('.gate-options .gate-btn');
 
     let remaining = DURATION;
     countdownNumber.textContent = remaining;
 
-    // Progress bar animasi
     progressBar.style.transition = `width ${DURATION}s linear`;
-    requestAnimationFrame(() => {
-      progressBar.style.width = '100%';
-    });
+    requestAnimationFrame(() => { progressBar.style.width = '100%'; });
 
-    // Hitung mundur
     const timer = setInterval(() => {
       remaining--;
       countdownNumber.textContent = remaining;
@@ -80,21 +81,17 @@
         clearInterval(timer);
         countdownNumber.textContent = '✓';
         countdownNumber.classList.add('done');
-        downloadBtn.classList.remove('disabled');
-        downloadBtn.classList.add('active');
-        downloadBtn.textContent = '⬇ Unduh Sekarang';
+        buttons.forEach(btn => btn.classList.replace('disabled', 'active'));
 
         // +1 ke counter saat waktu tunggu selesai
-        fetch('https://abacus.jasoncameron.dev/hit/rozz_official_script/gate').catch(() => {});
+        fetch(`https://abacus.jasoncameron.dev/hit/rozz_official_script/${COUNTER_KEY}`).catch(() => {});
       }
     }, 1000);
 
     // Cegah klik sebelum selesai
-    downloadBtn.addEventListener('click', (e) => {
-      if (downloadBtn.classList.contains('disabled')) {
-        e.preventDefault();
-      }
-    });
+    buttons.forEach(btn => btn.addEventListener('click', (e) => {
+      if (btn.classList.contains('disabled')) e.preventDefault();
+    }));
   </script>
 
 </body>
